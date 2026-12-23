@@ -1,0 +1,23 @@
+{{define "base"}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset='utf-8'>
+    <title>{{template "title" .}} - WebAuthn Demo</title>
+    <link rel='stylesheet' href='static/css/main.css'>
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Ubuntu+Mono:400,700'>
+  </head>
+  <body>
+    <header>
+      <h1>{{template "title" .}} - WebAuthn Demo</h1>
+      {{template "nav" .}}
+      <main>
+        {{with .Flash}}
+	<div class='flash'>{{.}}</div>
+	{{end}}
+	{{template "main" .}}
+      </main>
+      <footer>Powered by <a href='https://go.dev'>Go</a></footer>
+  </body>
+</html>
+{{end}}
